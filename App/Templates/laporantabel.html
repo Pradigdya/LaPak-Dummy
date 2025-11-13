@@ -1,0 +1,149 @@
+{% extends "layoutkelompok8.html" %} 
+
+{% block tittle %} Semua Laporan - LaPak {% endblock %}
+
+{% block tengah8 %}
+<h1 class="display-4 fw-bold mb-4">Semua Laporan</h1>
+<p class="lead mb-4">Daftar lengkap laporan keluhan warga RT/RW</p>
+
+<div class="container mt-5">
+  <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2);">
+    <div class="card-body p-4">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <tr>
+              <th scope="col" style="border: none;">No</th>
+              <th scope="col" style="border: none;">Judul Laporan</th>
+              <th scope="col" style="border: none;">Lokasi</th>
+              <th scope="col" style="border: none;">Tanggal</th>
+              <th scope="col" style="border: none;">Status</th>
+              <th scope="col" style="border: none;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Kerusakan Jalan RT 05/RW 03</td>
+              <td>RT 05/RW 03</td>
+              <td>15 Nov 2024</td>
+              <td><span class="badge bg-warning">Dalam Proses</span></td>
+              <td><a href="/laporan/1" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Masalah Sampah Menumpuk</td>
+              <td>RT 08/RW 02</td>
+              <td>12 Nov 2024</td>
+              <td><span class="badge bg-success">Selesai</span></td>
+              <td><a href="/laporan/2" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Lampu Jalan Mati</td>
+              <td>RT 03/RW 01</td>
+              <td>10 Nov 2024</td>
+              <td><span class="badge bg-success">Selesai</span></td>
+              <td><a href="/laporan/3" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Saluran Air Tersumbat</td>
+              <td>RT 07/RW 04</td>
+              <td>08 Nov 2024</td>
+              <td><span class="badge bg-warning">Dalam Proses</span></td>
+              <td><a href="/laporan/4" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Trotoar Rusak</td>
+              <td>RT 02/RW 01</td>
+              <td>05 Nov 2024</td>
+              <td><span class="badge bg-success">Selesai</span></td>
+              <td><a href="/laporan/5" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Banjir di Jalan Utama</td>
+              <td>RT 10/RW 05</td>
+              <td>03 Nov 2024</td>
+              <td><span class="badge bg-success">Selesai</span></td>
+              <td><a href="/laporan/6" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Pohon Tumbang</td>
+              <td>RT 04/RW 02</td>
+              <td>01 Nov 2024</td>
+              <td><span class="badge bg-warning">Dalam Proses</span></td>
+              <td><a href="/laporan/7" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>Fasilitas Umum Rusak</td>
+              <td>RT 06/RW 03</td>
+              <td>28 Okt 2024</td>
+              <td><span class="badge bg-success">Selesai</span></td>
+              <td><a href="/laporan/8" class="btn btn-sm btn-detail">Detail</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Button Kembali -->
+  <div class="d-flex justify-content-center mt-4">
+    <a href="/laporan" class="btn-back">
+      <i class="me-2">←</i>
+      <span>Kembali ke Laporan Terbaru</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  .table tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+    transform: scale(1.01);
+  }
+  .btn-detail {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 20px;
+    transition: all 0.3s ease;
+  }
+  .btn-detail:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    color: white;
+  }
+  .btn-back {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+  .btn-back:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    color: white;
+  }
+</style>
+{% endblock %}
+

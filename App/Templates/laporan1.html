@@ -1,0 +1,302 @@
+{% extends "layoutkelompok8.html" %} {% block tittle %} Laporan 1 - LaPak {% endblock %} {% block tengah8 %}
+<h1 class="display-4 fw-bold mb-3">Laporan Kerusakan Jalan</h1>
+<p class="lead mb-4">Formulir pelaporan kerusakan infrastruktur jalan</p>
+
+<div class="container mt-4">
+  <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2)">
+    <div class="card-body p-5">
+      <form id="formLaporan1">
+        <!-- Input 1: Nama Pelapor -->
+        <div class="mb-4">
+          <label for="namaPelapor" class="form-label fw-bold" style="color: #667eea">Nama Pelapor</label>
+          <input type="text" class="form-control form-input" id="namaPelapor" name="namaPelapor" placeholder="Masukkan nama lengkap Anda" required />
+        </div>
+
+        <!-- Input 2: RT/RW -->
+        <div class="mb-4">
+          <label for="rtRw" class="form-label fw-bold" style="color: #667eea">RT/RW</label>
+          <input type="text" class="form-control form-input" id="rtRw" name="rtRw" placeholder="Contoh: RT 05/RW 03" required />
+        </div>
+
+        <!-- Input 3: Lokasi Jalan -->
+        <div class="mb-4">
+          <label for="lokasiJalan" class="form-label fw-bold" style="color: #667eea">Lokasi Jalan</label>
+          <input type="text" class="form-control form-input" id="lokasiJalan" name="lokasiJalan" placeholder="Masukkan nama jalan atau lokasi spesifik" required />
+        </div>
+
+        <!-- Input 4: Tingkat Kerusakan -->
+        <div class="mb-4">
+          <label for="tingkatKerusakan" class="form-label fw-bold" style="color: #667eea">Tingkat Kerusakan</label>
+          <select class="form-select form-input" id="tingkatKerusakan" name="tingkatKerusakan" required>
+            <option value="">Pilih tingkat kerusakan</option>
+            <option value="Ringan">Ringan - Retak kecil, lubang kecil</option>
+            <option value="Sedang">Sedang - Retak besar, beberapa lubang</option>
+            <option value="Parah">Parah - Jalan rusak total, tidak bisa dilalui</option>
+          </select>
+        </div>
+
+        <!-- Input 5: Deskripsi Kerusakan -->
+        <div class="mb-4">
+          <label for="deskripsiKerusakan" class="form-label fw-bold" style="color: #667eea">Deskripsi Kerusakan</label>
+          <textarea class="form-control form-input" id="deskripsiKerusakan" name="deskripsiKerusakan" rows="4" placeholder="Jelaskan secara detail kondisi kerusakan jalan yang ditemukan" required></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn-submit">
+            <span>Kirim Laporan</span>
+            <i class="ms-2">→</i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Form Edit (Hidden by default) -->
+  <div class="container mt-4" id="editForm" style="display: none">
+    <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2)">
+      <div class="card-body p-5">
+        <h3 class="mb-4" style="color: #667eea">Edit Data Warga</h3>
+        <input type="hidden" id="editId" />
+        <div class="mb-4">
+          <label for="editNamaPelapor" class="form-label fw-bold" style="color: #667eea">Nama Pelapor</label>
+          <input type="text" class="form-control form-input" id="editNamaPelapor" required />
+        </div>
+        <div class="mb-4">
+          <label for="editRtRw" class="form-label fw-bold" style="color: #667eea">RT/RW</label>
+          <input type="text" class="form-control form-input" id="editRtRw" required />
+        </div>
+        <div class="mb-4">
+          <label for="editLokasiJalan" class="form-label fw-bold" style="color: #667eea">Lokasi Jalan</label>
+          <input type="text" class="form-control form-input" id="editLokasiJalan" required />
+        </div>
+        <div class="mb-4">
+          <label for="editTingkatKerusakan" class="form-label fw-bold" style="color: #667eea">Tingkat Kerusakan</label>
+          <select class="form-select form-input" id="editTingkatKerusakan" required>
+            <option value="">Pilih tingkat kerusakan</option>
+            <option value="Ringan">Ringan - Retak kecil, lubang kecil</option>
+            <option value="Sedang">Sedang - Retak besar, beberapa lubang</option>
+            <option value="Parah">Parah - Jalan rusak total, tidak bisa dilalui</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label for="editDeskripsiKerusakan" class="form-label fw-bold" style="color: #667eea">Deskripsi Kerusakan</label>
+          <textarea class="form-control form-input" id="editDeskripsiKerusakan" rows="4" required></textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-submit" id="saveBtn">Simpan</button>
+          <button type="button" class="btn-cancel" id="cancelBtn">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabel Data Warga -->
+  <div class="container mt-5">
+    <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2)">
+      <div class="card-body p-4">
+        <h3 class="mb-4" style="color: #667eea">Data Warga</h3>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white">
+              <tr>
+                <th scope="col" style="border: none">No</th>
+                <th scope="col" style="border: none">Nama Pelapor</th>
+                <th scope="col" style="border: none">RT/RW</th>
+                <th scope="col" style="border: none">Lokasi Jalan</th>
+                <th scope="col" style="border: none">Tingkat Kerusakan</th>
+                <th scope="col" style="border: none">Deskripsi</th>
+                <th scope="col" style="border: none">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              {% for w in warga %}
+              <tr id="row-{{ w.id }}">
+                <td>{{ loop.index }}</td>
+                <td id="namaPelapor-{{ w.id }}">{{ w.namaPelapor }}</td>
+                <td id="rtRw-{{ w.id }}">{{ w.rtRw }}</td>
+                <td id="lokasiJalan-{{ w.id }}">{{ w.lokasiJalan }}</td>
+                <td id="tingkatKerusakan-{{ w.id }}">{{ w.tingkatKerusakan }}</td>
+                <td id="deskripsiKerusakan-{{ w.id }}">{{ w.deskripsiKerusakan }}</td>
+                <td>
+                  <button
+                    class="btn btn-sm btn-primary edit-btn"
+                    data-id="{{ w.id }}"
+                    data-nama="{{ w.namaPelapor }}"
+                    data-rtrw="{{ w.rtRw }}"
+                    data-lokasi="{{ w.lokasiJalan }}"
+                    data-tingkat="{{ w.tingkatKerusakan }}"
+                    data-deskripsi="{{ w.deskripsiKerusakan }}"
+                  >
+                    Edit
+                  </button>
+                  <button class="btn btn-sm btn-danger delete-btn" data-id="{{ w.id }}">Hapus</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-input {
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+  }
+  .form-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    background: white;
+    outline: none;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    color: white;
+  }
+  .btn-cancel {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+  }
+  .btn-cancel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(220, 53, 69, 0.4);
+    color: white;
+  }
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  .table tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+  }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function () {
+    // Submit form (POST)
+    $("#formLaporan1").submit(function (e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+
+      fetch("/api/warga1", {
+        method: "POST",
+        body: formData,
+      }).then((response) => {
+        if (response.ok) {
+          alert("✅ Data berhasil ditambahkan!");
+          window.location.href = "/laporan/1";
+        } else {
+          alert("❌ Gagal menambahkan data!");
+        }
+      });
+    });
+
+    // ✅ Tampilkan form edit
+    $(".edit-btn").click(function () {
+      const id = $(this).data("id");
+      const nama = $(this).data("nama");
+      const rtrw = $(this).data("rtrw");
+      const lokasi = $(this).data("lokasi");
+      const tingkat = $(this).data("tingkat");
+      const deskripsi = $(this).data("deskripsi");
+
+      $("#editId").val(id);
+      $("#editNamaPelapor").val(nama);
+      $("#editRtRw").val(rtrw);
+      $("#editLokasiJalan").val(lokasi);
+      $("#editTingkatKerusakan").val(tingkat);
+      $("#editDeskripsiKerusakan").val(deskripsi);
+      $("#editForm").show();
+      $("html, body").animate({ scrollTop: $("#editForm").offset().top }, 500);
+    });
+
+    // ❌ Tombol batal
+    $("#cancelBtn").click(function () {
+      $("#editForm").hide();
+    });
+
+    // Simpan update (pakai PUT)
+    $("#saveBtn").click(function () {
+      const id = $("#editId").val();
+      const namaPelapor = $("#editNamaPelapor").val();
+      const rtRw = $("#editRtRw").val();
+      const lokasiJalan = $("#editLokasiJalan").val();
+      const tingkatKerusakan = $("#editTingkatKerusakan").val();
+      const deskripsiKerusakan = $("#editDeskripsiKerusakan").val();
+
+      fetch(`/api/warga1/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ namaPelapor, rtRw, lokasiJalan, tingkatKerusakan, deskripsiKerusakan }),
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            $(`#namaPelapor-${id}`).text(namaPelapor);
+            $(`#rtRw-${id}`).text(rtRw);
+            $(`#lokasiJalan-${id}`).text(lokasiJalan);
+            $(`#tingkatKerusakan-${id}`).text(tingkatKerusakan);
+            $(`#deskripsiKerusakan-${id}`).text(deskripsiKerusakan);
+            $("#editForm").hide();
+            alert("✅ Data berhasil diupdate!");
+            location.reload();
+          } else {
+            alert("❌ Gagal mengupdate data!");
+          }
+        });
+    });
+
+    // Hapus data (pakai DELETE)
+    $(".delete-btn").click(function () {
+      const id = $(this).data("id");
+      if (confirm("Yakin ingin menghapus data ini?")) {
+        fetch(`/api/warga1/${id}`, {
+          method: "DELETE",
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              $(`#row-${id}`).remove();
+              alert("🗑️ Data berhasil dihapus!");
+              location.reload();
+            } else {
+              alert("❌ Gagal menghapus data!");
+            }
+          });
+      }
+    });
+  });
+</script>
+{% endblock %}

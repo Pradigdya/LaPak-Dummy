@@ -1,0 +1,343 @@
+{% extends "layoutkelompok8.html" %} 
+
+{% block tittle %} Laporan 2 - LaPak {% endblock %}
+
+{% block tengah8 %}
+<h1 class="display-4 fw-bold mb-3">Laporan Masalah Sampah</h1>
+<p class="lead mb-4">Formulir pelaporan masalah sampah di lingkungan</p>
+
+<div class="container mt-4">
+  <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2);">
+    <div class="card-body p-5">
+      <form id="formLaporan2">
+        <!-- Input 1: Nama Pelapor -->
+        <div class="mb-4">
+          <label for="namaPelapor2" class="form-label fw-bold" style="color: #667eea;">Nama Pelapor</label>
+          <input type="text" class="form-control form-input" id="namaPelapor2" name="namaPelapor" placeholder="Masukkan nama lengkap Anda" required>
+        </div>
+
+        <!-- Input 2: Alamat Lengkap -->
+        <div class="mb-4">
+          <label for="alamatLengkap" class="form-label fw-bold" style="color: #667eea;">Alamat Lengkap</label>
+          <textarea class="form-control form-input" id="alamatLengkap" name="alamatLengkap" rows="3" placeholder="Masukkan alamat lengkap lokasi masalah sampah" required></textarea>
+        </div>
+
+        <!-- Input 3: Jenis Masalah -->
+        <div class="mb-4">
+          <label for="jenisMasalah" class="form-label fw-bold" style="color: #667eea;">Jenis Masalah Sampah</label>
+          <select class="form-select form-input" id="jenisMasalah" name="jenisMasalah" required>
+            <option value="">Pilih jenis masalah</option>
+            <option value="Sampah Menumpuk">Sampah Menumpuk</option>
+            <option value="Sampah Tidak Terangkut">Sampah Tidak Terangkut</option>
+            <option value="Tempat Sampah Penuh">Tempat Sampah Penuh</option>
+            <option value="Bau Tidak Sedap">Bau Tidak Sedap</option>
+            <option value="Sampah Berserakan">Sampah Berserakan</option>
+          </select>
+        </div>
+
+        <!-- Input 4: Tanggal Kejadian -->
+        <div class="mb-4">
+          <label for="tanggalKejadian" class="form-label fw-bold" style="color: #667eea;">Tanggal Kejadian</label>
+          <input type="date" class="form-control form-input" id="tanggalKejadian" name="tanggalKejadian" required>
+        </div>
+
+        <!-- Input 5: Prioritas -->
+        <div class="mb-4">
+          <label class="form-label fw-bold d-block mb-3" style="color: #667eea;">Prioritas Penanganan</label>
+          <div class="d-flex gap-4 flex-wrap">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="prioritas" id="rendah" value="Rendah" required>
+              <label class="form-check-label" for="rendah" style="color: #28a745;">
+                Rendah
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="prioritas" id="sedang" value="Sedang" required>
+              <label class="form-check-label" for="sedang" style="color: #ffc107;">
+                Sedang
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="prioritas" id="tinggi" value="Tinggi" required>
+              <label class="form-check-label" for="tinggi" style="color: #dc3545;">
+                Tinggi
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn-submit">
+            <span>Kirim Laporan</span>
+            <i class="ms-2">→</i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Form Edit (Hidden by default) -->
+  <div class="container mt-4" id="editForm" style="display: none;">
+    <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2);">
+      <div class="card-body p-5">
+        <h3 class="mb-4" style="color: #667eea;">Edit Data Warga</h3>
+        <input type="hidden" id="editId">
+        <div class="mb-4">
+          <label for="editNamaPelapor2" class="form-label fw-bold" style="color: #667eea;">Nama Pelapor</label>
+          <input type="text" class="form-control form-input" id="editNamaPelapor2" required>
+        </div>
+        <div class="mb-4">
+          <label for="editAlamatLengkap" class="form-label fw-bold" style="color: #667eea;">Alamat Lengkap</label>
+          <textarea class="form-control form-input" id="editAlamatLengkap" rows="3" required></textarea>
+        </div>
+        <div class="mb-4">
+          <label for="editJenisMasalah" class="form-label fw-bold" style="color: #667eea;">Jenis Masalah Sampah</label>
+          <select class="form-select form-input" id="editJenisMasalah" required>
+            <option value="">Pilih jenis masalah</option>
+            <option value="Sampah Menumpuk">Sampah Menumpuk</option>
+            <option value="Sampah Tidak Terangkut">Sampah Tidak Terangkut</option>
+            <option value="Tempat Sampah Penuh">Tempat Sampah Penuh</option>
+            <option value="Bau Tidak Sedap">Bau Tidak Sedap</option>
+            <option value="Sampah Berserakan">Sampah Berserakan</option>
+          </select>
+        </div>
+        <div class="mb-4">
+          <label for="editTanggalKejadian" class="form-label fw-bold" style="color: #667eea;">Tanggal Kejadian</label>
+          <input type="date" class="form-control form-input" id="editTanggalKejadian" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label fw-bold d-block mb-3" style="color: #667eea;">Prioritas Penanganan</label>
+          <div class="d-flex gap-4 flex-wrap">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="editPrioritas" id="editRendah" value="Rendah" required>
+              <label class="form-check-label" for="editRendah" style="color: #28a745;">Rendah</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="editPrioritas" id="editSedang" value="Sedang" required>
+              <label class="form-check-label" for="editSedang" style="color: #ffc107;">Sedang</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="editPrioritas" id="editTinggi" value="Tinggi" required>
+              <label class="form-check-label" for="editTinggi" style="color: #dc3545;">Tinggi</label>
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn-submit" id="saveBtn">Simpan</button>
+          <button type="button" class="btn-cancel" id="cancelBtn">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabel Data Warga -->
+  <div class="container mt-5">
+    <div class="card border-0 shadow-lg" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 15px; box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3), 0 0 20px rgba(118, 75, 162, 0.2);">
+      <div class="card-body p-4">
+        <h3 class="mb-4" style="color: #667eea;">Data Warga</h3>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+              <tr>
+                <th scope="col" style="border: none;">No</th>
+                <th scope="col" style="border: none;">Nama Pelapor</th>
+                <th scope="col" style="border: none;">Alamat Lengkap</th>
+                <th scope="col" style="border: none;">Jenis Masalah</th>
+                <th scope="col" style="border: none;">Tanggal Kejadian</th>
+                <th scope="col" style="border: none;">Prioritas</th>
+                <th scope="col" style="border: none;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              {% for w in warga %}
+              <tr id="row-{{ w.id }}">
+                <td>{{ loop.index }}</td>
+                <td id="namaPelapor-{{ w.id }}">{{ w.namaPelapor }}</td>
+                <td id="alamatLengkap-{{ w.id }}">{{ w.alamatLengkap }}</td>
+                <td id="jenisMasalah-{{ w.id }}">{{ w.jenisMasalah }}</td>
+                <td id="tanggalKejadian-{{ w.id }}">{{ w.tanggalKejadian }}</td>
+                <td id="prioritas-{{ w.id }}">{{ w.prioritas }}</td>
+                <td>
+                  <button class="btn btn-sm btn-primary edit-btn" data-id="{{ w.id }}" data-nama="{{ w.namaPelapor }}" data-alamat="{{ w.alamatLengkap }}" data-jenis="{{ w.jenisMasalah }}" data-tanggal="{{ w.tanggalKejadian }}" data-prioritas="{{ w.prioritas }}">Edit</button>
+                  <button class="btn btn-sm btn-danger delete-btn" data-id="{{ w.id }}">Hapus</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-input {
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.9);
+  }
+  .form-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    background: white;
+    outline: none;
+  }
+  .form-check-input:checked {
+    background-color: #667eea;
+    border-color: #667eea;
+  }
+  .form-check-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+  .btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+    color: white;
+  }
+  .btn-cancel {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+  }
+  .btn-cancel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(220, 53, 69, 0.4);
+    color: white;
+  }
+  .table tbody tr {
+    transition: all 0.2s ease;
+  }
+  .table tbody tr:hover {
+    background-color: rgba(102, 126, 234, 0.1);
+  }
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+
+// ✅ Submit form (POST)
+$('#formLaporan2').submit(function(e) {
+  e.preventDefault();
+  const formData = new FormData(this);
+
+  fetch('/api/warga2', {
+    method: 'POST',
+    body: formData
+  })
+  .then(response => {
+    if (response.ok) {
+      alert("✅ Data berhasil ditambahkan!");
+      window.location.href = '/laporan/2';
+    } else {
+      alert("❌ Gagal menambahkan data!");
+    }
+  });
+});
+
+// ✅ Tampilkan form edit
+$('.edit-btn').click(function() {
+  const id = $(this).data('id');
+  const nama = $(this).data('nama');
+  const alamat = $(this).data('alamat');
+  const jenis = $(this).data('jenis');
+  const tanggal = $(this).data('tanggal');
+  const prioritas = $(this).data('prioritas');
+
+  $('#editId').val(id);
+  $('#editNamaPelapor2').val(nama);
+  $('#editAlamatLengkap').val(alamat);
+  $('#editJenisMasalah').val(jenis);
+  $('#editTanggalKejadian').val(tanggal);
+  $(`input[name="editPrioritas"][value="${prioritas}"]`).prop('checked', true);
+  $('#editForm').show();
+  $('html, body').animate({ scrollTop: $('#editForm').offset().top }, 500);
+});
+
+// ❌ Tombol batal
+$('#cancelBtn').click(function() {
+  $('#editForm').hide();
+});
+
+// Simpan update (pakai PUT)
+$('#saveBtn').click(function() {
+  const id = $('#editId').val();
+  const namaPelapor = $('#editNamaPelapor2').val();
+  const alamatLengkap = $('#editAlamatLengkap').val();
+  const jenisMasalah = $('#editJenisMasalah').val();
+  const tanggalKejadian = $('#editTanggalKejadian').val();
+  const prioritas = $('input[name="editPrioritas"]:checked').val();
+
+  fetch(`/api/warga2/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ namaPelapor, alamatLengkap, jenisMasalah, tanggalKejadian, prioritas })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      $(`#namaPelapor-${id}`).text(namaPelapor);
+      $(`#alamatLengkap-${id}`).text(alamatLengkap);
+      $(`#jenisMasalah-${id}`).text(jenisMasalah);
+      $(`#tanggalKejadian-${id}`).text(tanggalKejadian);
+      $(`#prioritas-${id}`).text(prioritas);
+      $('#editForm').hide();
+      alert("✅ Data berhasil diupdate!");
+      location.reload();
+    } else {
+      alert("❌ Gagal mengupdate data!");
+    }
+  });
+});
+
+// Hapus data (pakai DELETE)
+$('.delete-btn').click(function() {
+  const id = $(this).data('id');
+  if (confirm("Yakin ingin menghapus data ini?")) {
+    fetch(`/api/warga2/${id}`, {
+      method: 'DELETE'
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.success) {
+        $(`#row-${id}`).remove();
+        alert("🗑️ Data berhasil dihapus!");
+        location.reload();
+      } else {
+        alert("❌ Gagal menghapus data!");
+      }
+    });
+  }
+});
+
+});
+</script>
+{% endblock %}
